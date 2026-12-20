@@ -1,6 +1,6 @@
 # k-vision-distort
 
-K1783 · 畸变矫正 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1783 · 畸变矫正 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Brown-Conrady 径向镜头畸变模型与不动点迭代去畸变矫正器，验证迭代收敛残差与畸变系数边界。
 
@@ -11,7 +11,7 @@ Brown-Conrady 径向镜头畸变模型与不动点迭代去畸变矫正器，验
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import vision_distort;`：
 
 ```sh
-k add kense-labs/k-vision-distort --version "^0.1.0"
+k add kense-labs/k-vision-distort --version "^0.1.1"
 k lock
 k audit
 ```
