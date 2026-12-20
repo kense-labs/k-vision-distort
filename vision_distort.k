@@ -2,7 +2,7 @@ namespace vision_distort;
 
 import std;
 import math;
-import .internal.core;
+import .internal.vision_distort_core;
 
 struct RectifiedPoint {
     ok:       bool = false,
@@ -26,13 +26,13 @@ fn rectify(xd: f64, yd: f64, k1: f64, k2: f64, max_iter: i64) -> RectifiedPoint 
     var y = yd;
     for it in 0..max_iter {
         let r2 = x * x + y * y;
-        let f = core::distort_factor(r2, k1, k2);
+        let f = vision_distort_core::distort_factor(r2, k1, k2);
         if abs(f) < 1.0e-9 { break; }
         x = xd / f;
         y = yd / f;
     }
     let r2f = x * x + y * y;
-    let ff = core::distort_factor(r2f, k1, k2);
+    let ff = vision_distort_core::distort_factor(r2f, k1, k2);
     let err = sqrt((x * ff - xd) * (x * ff - xd) + (y * ff - yd) * (y * ff - yd));
     return RectifiedPoint { ok: true, rc: 0, ux: x, uy: y, residual: err };
 }

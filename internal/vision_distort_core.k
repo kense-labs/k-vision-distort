@@ -1,4 +1,4 @@
-namespace core;
+namespace vision_distort_core;
 
 import std;
 
