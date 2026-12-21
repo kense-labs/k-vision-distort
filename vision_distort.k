@@ -12,13 +12,13 @@ struct RectifiedPoint {
     residual: f64  = 0.0,
 }
 
-fn distort_diagnostic(rc: i64) -> const u8[:] {
+inline fn distort_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "invalid distortion coefficients (|k1|,|k2|<=0.5) or max_iter";
 }
 
 // Undistorts normalized image point (xd, yd) under radial model xd = x*(1 + k1*r^2 + k2*r^4)
-fn rectify(xd: f64, yd: f64, k1: f64, k2: f64, max_iter: i64) -> RectifiedPoint {
+inline fn rectify(xd: f64, yd: f64, k1: f64, k2: f64, max_iter: i64) -> RectifiedPoint {
     if max_iter < 1 || abs(k1) > 0.5 || abs(k2) > 0.5 {
         return RectifiedPoint { ok: false, rc: 1, .. };
     }
